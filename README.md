@@ -40,3 +40,20 @@ In a document database like MongoDB the natural instinct is to embed the genre
 inside each book document, trading duplication for fewer reads. Prisma with
 PostgreSQL pushes you toward normalized tables with explicit relations and
 foreign keys, so the schema enforces consistency instead of application code.
+
+## Project Structure
+
+```
+library-management-system/
+├── README.md
+└── api/
+    ├── .env.example                  # DATABASE_URL placeholder
+    ├── prisma/
+    │   ├── schema.prisma             # Role enum, User, Genre, Book, Review
+    │   ├── seed.ts                   # 4 genres, 16 books
+    │   └── migrations/               # init migration
+    └── src/
+        └── prisma/
+            ├── prisma.service.ts     # extends PrismaClient, $connect in onModuleInit
+            └── prisma.module.ts
+```
