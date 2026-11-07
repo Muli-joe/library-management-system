@@ -13,12 +13,11 @@ enum Role {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String
-  role      Role     @default(PATRON)
-  createdAt DateTime @default(now())
-  reviews   Review[]
+  id       Int      @id @default(autoincrement())
+  email    String   @unique
+  password String
+  role     Role     @default(PATRON)
+  reviews  Review[]
 }
 
 model Genre {
@@ -33,7 +32,8 @@ model Book {
   title           String
   author          String
   isbn            String   @unique
-  publishedYear   Int?
+  description     String
+  coverImage      String?
   totalCopies     Int      @default(1)
   availableCopies Int      @default(1)
   genreId         Int

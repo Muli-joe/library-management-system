@@ -5,9 +5,8 @@ CREATE TYPE "Role" AS ENUM ('PATRON', 'LIBRARIAN');
 CREATE TABLE "User" (
     "id" SERIAL NOT NULL,
     "email" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
+    "password" TEXT NOT NULL,
     "role" "Role" NOT NULL DEFAULT 'PATRON',
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
 );
@@ -27,7 +26,8 @@ CREATE TABLE "Book" (
     "title" TEXT NOT NULL,
     "author" TEXT NOT NULL,
     "isbn" TEXT NOT NULL,
-    "publishedYear" INTEGER,
+    "description" TEXT NOT NULL,
+    "coverImage" TEXT,
     "totalCopies" INTEGER NOT NULL DEFAULT 1,
     "availableCopies" INTEGER NOT NULL DEFAULT 1,
     "genreId" INTEGER NOT NULL,
