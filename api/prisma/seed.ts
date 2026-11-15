@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
@@ -81,24 +82,17 @@ async function main() {
     });
   }
 
-  // Placeholder hashes only; real hashing (e.g. bcrypt) comes with auth.
+  // Demo accounts (password: Password123!) so login works right after seeding
+  const password = await bcrypt.hash('Password123!', 10);
   await prisma.user.upsert({
     where: { email: 'librarian@example.com' },
-    update: {},
-    create: {
-      email: 'librarian@example.com',
-      password: 'placeholder-not-a-real-hash',
-      role: 'LIBRARIAN',
-    },
+    update: { password, role: 'LIBRARIAN' },
+    create: { email: 'librarian@example.com', password, role: 'LIBRARIAN' },
   });
   await prisma.user.upsert({
     where: { email: 'patron@example.com' },
-    update: {},
-    create: {
-      email: 'patron@example.com',
-      password: 'placeholder-not-a-real-hash',
-      role: 'PATRON',
-    },
+    update: { password, role: 'PATRON' },
+    create: { email: 'patron@example.com', password, role: 'PATRON' },
   });
 
   console.log(
