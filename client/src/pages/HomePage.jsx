@@ -4,21 +4,62 @@ import SearchBar from '../components/SearchBar'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
-export default function BookPage() {
-  const [genres, setGenres] = useState([])
+export default function HomePage() {
+  const [genreRequest, setGenreRequest] = useState(0)
+  const [genreResult, setGenreResult] = useState({
+    request: -1,
+    status: 'loading',
+    genres: [],
+    error: '',
+  })
   const [genreId, setGenreId] = useState('')
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState('title')
 
   useEffect(() => {
+    let cancelled = false
+
     fetch(`${API_URL}/genres`)
       .then((response) => {
         if (!response.ok) throw new Error('Could not load genres')
         return response.json()
       })
-      .then(setGenres)
-      .catch(() => setGenres([]))
-  }, [])
+      .then((result) => {
+        if (!cancelled) {
+          setGenreResult({
+            request: genreRequest,
+            status: 'success',
+            genres: result,
+            error: '',
+          })
+        }
+      })
+      .catch((requestError) => {
+        if (!cancelled) {
+          setGenreResult({
+            request: genreRequest,
+            status: 'error',
+            genres: [],
+            error: requestError.message,
+          })
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [genreRequest])
+
+  const genresLoading =
+    genreResult.request !== genreRequest || genreResult.status === 'loading'
+  const genres = genreResult.request === genreRequest &&
+    genreResult.status === 'success'
+    ? genreResult.genres
+    : []
+  const genresError = genreResult.request === genreRequest &&
+    genreResult.status === 'error'
+    ? genreResult.error
+    : ''
 
   return (
     <main className="catalog-page">
@@ -68,6 +109,18 @@ export default function BookPage() {
             </button>
           ))}
         </div>
+        {genresLoading && <p className="genre-feedback" role="status">Loading genres...</p>}
+        {genresError && (
+          <p className="genre-feedback error-state" role="alert">
+            {genresError}{' '}
+            <button type="button" onClick={() => setGenreRequest((request) => request + 1)}>
+              Try again
+            </button>
+          </p>
+        )}
+        {!genresLoading && !genresError && genres.length === 0 && (
+          <p className="genre-feedback">No genres available.</p>
+        )}
 
         <BookGrid genreId={genreId} search={search} sort={sort} />
       </section>

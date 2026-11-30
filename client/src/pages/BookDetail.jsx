@@ -5,21 +5,44 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
 export default function BookDetail() {
   const { id } = useParams()
-  const [book, setBook] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [result, setResult] = useState({
+    bookId: null,
+    status: 'loading',
+    book: null,
+    error: '',
+  })
 
   useEffect(() => {
-    setLoading(true)
-    fetch(`${API_URL}/books/${id}`)
+    const controller = new AbortController()
+    fetch(`${API_URL}/books/${id}`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error('Book not found')
         return response.json()
       })
-      .then(setBook)
-      .catch((requestError) => setError(requestError.message))
-      .finally(() => setLoading(false))
+      .then((book) => {
+        setResult({ bookId: id, status: 'success', book, error: '' })
+      })
+      .catch((requestError) => {
+        if (requestError.name !== 'AbortError') {
+          setResult({
+            bookId: id,
+            status: 'error',
+            book: null,
+            error: requestError.message,
+          })
+        }
+      })
+
+    return () => controller.abort()
   }, [id])
+
+  const loading = result.bookId !== id || result.status === 'loading'
+  const book = result.bookId === id && result.status === 'success'
+    ? result.book
+    : null
+  const error = result.bookId === id && result.status === 'error'
+    ? result.error
+    : ''
 
   if (loading) return <main className="detail-page"><div className="detail-loading">Loading book...</div></main>
   if (error || !book) {
