@@ -3,7 +3,7 @@ import BookCard from './BookCard'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
-export default function BooksGrid({ genreId, search, sort }) {
+export default function BookGrid({ genreId, search, sort }) {
   const [books, setBooks] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')

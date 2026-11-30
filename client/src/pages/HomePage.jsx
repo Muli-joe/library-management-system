@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import BooksGrid from '../components/BooksGrid'
+import BookGrid from '../components/BookGrid'
 import SearchBar from '../components/SearchBar'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
@@ -69,7 +69,7 @@ export default function BookPage() {
           ))}
         </div>
 
-        <BooksGrid genreId={genreId} search={search} sort={sort} />
+        <BookGrid genreId={genreId} search={search} sort={sort} />
       </section>
     </main>
   )
