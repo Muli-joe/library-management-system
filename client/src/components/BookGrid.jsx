@@ -1,35 +1,61 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import BookCard from './BookCard'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
 export default function BookGrid({ genreId, search, sort }) {
-  const [books, setBooks] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [result, setResult] = useState({
+    requestKey: null,
+    status: 'loading',
+    books: [],
+    error: '',
+  })
+  const requestKey = JSON.stringify([genreId, search])
 
   useEffect(() => {
-    setLoading(true)
-    setError('')
+    const controller = new AbortController()
     const params = new URLSearchParams({ page: '1', limit: '100' })
     if (genreId) params.set('genreId', genreId)
     if (search) params.set('search', search)
 
-    fetch(`${API_URL}/books?${params}`)
+    fetch(`${API_URL}/books?${params}`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error('Could not load books')
         return response.json()
       })
-      .then((result) => setBooks(result.data || []))
-      .catch((requestError) => setError(requestError.message))
-      .finally(() => setLoading(false))
-  }, [genreId, search])
+      .then((responseData) => {
+        setResult({
+          requestKey,
+          status: 'success',
+          books: responseData.data || [],
+          error: '',
+        })
+      })
+      .catch((requestError) => {
+        if (requestError.name !== 'AbortError') {
+          setResult({
+            requestKey,
+            status: 'error',
+            books: [],
+            error: requestError.message,
+          })
+        }
+      })
 
-  const sortedBooks = useMemo(() => {
-    return [...books].sort((a, b) =>
-      String(a[sort] || '').localeCompare(String(b[sort] || '')),
-    )
-  }, [books, sort])
+    return () => controller.abort()
+  }, [genreId, search, requestKey])
+
+  const loading = result.requestKey !== requestKey || result.status === 'loading'
+  const error = result.requestKey === requestKey && result.status === 'error'
+    ? result.error
+    : ''
+  const books = result.requestKey === requestKey && result.status === 'success'
+    ? result.books
+    : []
+
+  const sortedBooks = [...books].sort((a, b) =>
+    String(a[sort] || '').localeCompare(String(b[sort] || '')),
+  )
 
   if (loading) {
     return (
