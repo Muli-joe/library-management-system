@@ -662,6 +662,223 @@
   color: #71807c;
 }
 
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+}
+
+.nav-count {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: #315c64;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.nav-action {
+  border: 1px solid #315c64;
+  border-radius: 7px;
+  background: transparent;
+  color: #315c64;
+  padding: 8px 13px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.detail-actions,
+.reading-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.primary-button,
+.secondary-button,
+.remove-button,
+.text-button {
+  min-height: 42px;
+  border-radius: 7px;
+  padding: 0 15px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.primary-button {
+  border: 1px solid #315c64;
+  background: #315c64;
+  color: #fff;
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.secondary-button {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #cfd5d1;
+  background: #fff;
+  color: #315c64;
+}
+
+.remove-button,
+.text-button {
+  border: 1px solid #d9d5c9;
+  background: transparent;
+  color: #65736f;
+}
+
+.auth-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 85% 12%, rgba(221, 199, 158, 0.17), transparent 22%), #f7f5ef;
+}
+
+.auth-card {
+  width: min(440px, calc(100% - 32px));
+  margin: 70px auto;
+  border: 1px solid #e1ddd3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(42, 52, 48, 0.08);
+  padding: 38px;
+}
+
+.auth-card h1,
+.booking-page h1 {
+  margin: 0 0 24px;
+  color: #203938;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.auth-card form,
+.booking-card {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-card label,
+.booking-card label {
+  display: grid;
+  gap: 7px;
+  color: #53645f;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.auth-card input,
+.booking-card input,
+.booking-card select {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #dcd8ce;
+  border-radius: 8px;
+  background: #fff;
+  color: #263936;
+  padding: 0 12px;
+}
+
+.auth-card .primary-button,
+.booking-card .primary-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-switch {
+  margin: 20px 0 0;
+  color: #71807c;
+  text-align: center;
+  font-size: 13px;
+}
+
+.auth-switch a {
+  color: #315c64;
+  font-weight: 800;
+}
+
+.form-error,
+.form-success {
+  margin: 0;
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-error {
+  background: #f5e7e3;
+  color: #8c4638;
+}
+
+.form-success {
+  background: #dfece6;
+  color: #315c50;
+}
+
+.reading-list {
+  display: grid;
+  gap: 10px;
+}
+
+.reading-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid #e1ddd3;
+  border-radius: 10px;
+  background: #fff;
+  padding: 18px 20px;
+}
+
+.reading-list-item h2 {
+  margin: 4px 0;
+  color: #263936;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.reading-list-item p {
+  margin: 0;
+  color: #71807c;
+}
+
+.reading-list-page {
+  min-height: 720px;
+}
+
+.booking-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.booking-card {
+  border: 1px solid #e1ddd3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(42, 52, 48, 0.06);
+  padding: 28px;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
 @media (max-width: 900px) {
   .books-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -674,7 +891,27 @@
 
 @media (max-width: 680px) {
   .topbar {
-    height: 64px;
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .primary-nav {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+  }
+
+  .nav-link {
+    padding: 12px 2px 9px;
+  }
+
+  .nav-action {
+    margin-left: auto;
   }
 
   .catalog {
@@ -725,6 +962,25 @@
   .book-meta {
     flex-direction: column;
     gap: 14px;
+  }
+
+  .auth-card {
+    margin: 32px auto;
+    padding: 26px 20px;
+  }
+
+  .auth-card h1,
+  .booking-page h1 {
+    font-size: 38px;
+  }
+
+  .reading-list-item {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .time-grid {
+    grid-template-columns: 1fr;
   }
 }
 

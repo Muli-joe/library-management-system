@@ -12,12 +12,26 @@ enum Role {
   LIBRARIAN
 }
 
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  RETURNED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
 model User {
   id       Int      @id @default(autoincrement())
   email    String   @unique
   password String
   role     Role     @default(PATRON)
   reviews  Review[]
+  borrowRequests BorrowRequest[]
+  spaceBookings  SpaceBooking[]
 }
 
 model Genre {
@@ -40,6 +54,7 @@ model Book {
   genre           Genre    @relation(fields: [genreId], references: [id])
   createdAt       DateTime @default(now())
   reviews         Review[]
+  borrowRequests  BorrowRequest[]
 
   @@index([genreId])
 }
@@ -55,4 +70,32 @@ model Review {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([bookId, userId])
+}
+
+model BorrowRequest {
+  id        Int          @id @default(autoincrement())
+  bookId    Int
+  userId    Int
+  status    BorrowStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+  book      Book         @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([bookId, userId])
+  @@index([userId])
+  @@index([bookId])
+}
+
+model SpaceBooking {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  space     String
+  startTime DateTime
+  endTime   DateTime
+  status    BookingStatus @default(CONFIRMED)
+  createdAt DateTime      @default(now())
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([startTime, endTime])
 }

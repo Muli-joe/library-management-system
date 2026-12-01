@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import Navbar from '../components/Navbar'
+import { useReadingList } from '../context/useReadingList'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
 export default function BookDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
+  const { readingList, addBook, removeBook } = useReadingList()
+  const [borrowStatus, setBorrowStatus] = useState('')
   const [result, setResult] = useState({
     bookId: null,
     status: 'loading',
@@ -43,6 +48,33 @@ export default function BookDetail() {
   const error = result.bookId === id && result.status === 'error'
     ? result.error
     : ''
+  const saved = book
+    ? readingList.some((item) => String(item.id) === String(book.id))
+    : false
+
+  const submitBorrowRequest = async () => {
+    const token = localStorage.getItem('library_access_token')
+    if (!token) {
+      navigate('/login', { state: { from: `/books/${id}` } })
+      return
+    }
+    try {
+      setBorrowStatus('')
+      const response = await fetch(`${API_URL}/borrow-requests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ bookId: book.id }),
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.message || 'Could not submit borrow request')
+      setBorrowStatus('Borrow request submitted.')
+    } catch (error) {
+      setBorrowStatus(error.message)
+    }
+  }
 
   if (loading) return <main className="detail-page"><div className="detail-loading">Loading book...</div></main>
   if (error || !book) {
@@ -58,12 +90,7 @@ export default function BookDetail() {
 
   return (
     <main className="detail-page">
-      <header className="topbar">
-        <Link className="brand" to="/">
-          <span className="brand-mark">L</span>
-          <span>Library</span>
-        </Link>
-      </header>
+      <Navbar />
       <section className="book-detail">
         <Link className="back-link" to="/">← Back to catalog</Link>
         <div className="detail-layout">
@@ -84,6 +111,21 @@ export default function BookDetail() {
             <span className={book.availableCopies > 0 ? 'detail-status available' : 'detail-status'}>
               {book.availableCopies > 0 ? 'Available to borrow' : 'Currently unavailable'}
             </span>
+            {book.availableCopies > 0 && (
+              <div className="detail-actions">
+                <button type="button" className="primary-button" onClick={submitBorrowRequest}>
+                  Request to borrow
+                </button>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => saved ? removeBook(book.id) : addBook(book)}
+                >
+                  {saved ? 'Remove from reading list' : 'Add to reading list'}
+                </button>
+              </div>
+            )}
+            {borrowStatus && <p className="form-success" role="status">{borrowStatus}</p>}
           </div>
         </div>
       </section>

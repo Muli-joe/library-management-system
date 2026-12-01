@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import BookGrid from '../components/BookGrid'
 import SearchBar from '../components/SearchBar'
+import Navbar from '../components/Navbar'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
@@ -63,15 +64,7 @@ export default function HomePage() {
 
   return (
     <main className="catalog-page">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="Library home">
-          <span className="brand-mark">L</span>
-          <span>Library</span>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a className="nav-link active" href="/">Catalog</a>
-        </nav>
-      </header>
+      <Navbar />
 
       <section className="catalog">
         <div className="catalog-heading">
