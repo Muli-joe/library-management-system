@@ -9,6 +9,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { UsersModule } from './users/users.module';
 import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 import { SpaceBookingsModule } from './space-bookings/space-bookings.module';
+import { BookingsModule } from './bookings/bookings.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { SpaceBookingsModule } from './space-bookings/space-bookings.module';
     BooksModule,
     UsersModule,
     BorrowRequestsModule,
+    BookingsModule,
     SpaceBookingsModule,
   ],
   controllers: [AppController],
